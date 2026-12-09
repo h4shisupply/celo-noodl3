@@ -1,3 +1,4 @@
+@import "../src/design/megu-foundations.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -140,3 +141,10 @@ textarea {
     box-shadow: none;
   }
 }
+
+/* Celo web / MiniPay: shared MEGU control dimensions, existing product palette. */
+:root{--md-accent:var(--accent);--md-font:var(--font-sans),system-ui,sans-serif}
+.md-celo-control{min-height:var(--md-control);border-radius:var(--md-radius);font-family:var(--md-font);font-weight:500;transition:background-color var(--md-duration) ease,transform var(--md-duration) var(--md-ease)}
+.md-celo-control[data-md-kind="icon"]{width:var(--md-control);height:var(--md-control);border-radius:50%}
+.md-celo-control:focus-visible{outline:2px solid var(--md-accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.md-celo-control{transition:none!important;transform:none!important}}

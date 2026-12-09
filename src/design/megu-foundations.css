@@ -1,0 +1,37 @@
+/* MEGU Design Core / Staff Only. Canonical source: tokyo/src/design/megu-foundations.css.
+   These neutral variables may be imported safely: visual rules are opt-in. */
+:root {
+ --md-font:var(--font-archivo,Archivo),system-ui,sans-serif;
+ --md-radius:12px;
+ --md-pill:999px;
+ --md-control:44px;
+ --md-ease:cubic-bezier(.18,.89,.32,1.3);
+ --md-duration:180ms;
+ --md-paper:#fff;
+ --md-ink:#18181b;
+ --md-muted:#61616a;
+ --md-outline:#dedee1;
+ --md-selected:#f5f5f5;
+}
+:root.dark,[data-theme="dark"] {
+ --md-paper:#080808;
+ --md-ink:#ededed;
+ --md-muted:#a4a4a4;
+ --md-outline:#303030;
+ --md-selected:#181818;
+}
+.md-control {
+ font-family:var(--md-font);
+ font-weight:500;
+ min-height:var(--md-control);
+ border-radius:var(--md-radius);
+ transition:transform var(--md-duration) var(--md-ease),background-color var(--md-duration) ease,border-color var(--md-duration) ease,color var(--md-duration) ease;
+}
+.md-control:focus-visible {outline:2px solid var(--md-accent,currentColor);outline-offset:3px}
+.md-control:disabled {opacity:.55;cursor:not-allowed}
+.md-control[data-md-kind="icon"] {width:var(--md-control);height:var(--md-control);border-radius:50%}
+.md-control[data-md-kind="button"]:not(:disabled):active,.md-control[data-md-kind="icon"]:not(:disabled):active {transform:scale(.97)}
+.md-control[data-md-kind="field"] {background:transparent;border:1px solid var(--md-outline);color:var(--md-ink);font-weight:400}
+.md-control[data-md-kind="field"][aria-invalid=true] {border-color:var(--md-error,#b5122e)}
+@media(prefers-reduced-motion:reduce){.md-control{transition:none!important;transform:none!important}}
+html[data-megu-motion=reduce] .md-control{transition:none!important;transform:none!important}
